@@ -85,6 +85,20 @@ flowchart LR
 The pipeline is defined in [`_targets.R`](_targets.R); the functions live in
 [`R/`](R).
 
+### Repository layout
+
+| Path | Contents |
+|---|---|
+| [`R/`](R) | Feature, model, evaluation, figure, and live-prediction functions |
+| [`_targets.R`](_targets.R) | Pipeline definition |
+| [`data/`](data) | Committed team box-score snapshot (`team_box_raw.rds`) |
+| [`outputs/`](outputs), [`figures/`](figures) | Tables (CSV) and figures written by the pipeline |
+| [`live/`](live) | 2026-27 prediction log and scores, committed by the daily job |
+| [`paper/`](paper) | Revised paper source and rendered PDF |
+| `index.qmd`, `live.qmd`, `methods.qmd` | Quarto site pages; `_freeze/` holds frozen results for the site and paper |
+| [`scripts/`](scripts) | Daily live update and a Quarto post-render step |
+| [`tests/`](tests) | testthat tests, including the leakage test |
+
 ### Adding a model
 
 Write a function in [`R/model_registry.R`](R/model_registry.R) that returns a
@@ -96,7 +110,7 @@ for an example.
 
 ## Reproduce
 
-Requirements: R 4.6, a LaTeX distribution with biber (for the PDF), and on
+Requirements: R 4.6.1 (pinned in `renv.lock`), a LaTeX distribution with biber (for the PDF), and on
 Ubuntu `libcurl4-openssl-dev libssl-dev libxml2-dev libglpk-dev`.
 
 ```r
@@ -130,7 +144,7 @@ Rscript -e 'lintr::lint_dir(".")'
 This started as a final project for STA 478 (January 2026). The original paper
 and its R Markdown source are in [`reports/`](reports), with the proposal and
 slides in [`proposal/`](proposal) and [`presentation/`](presentation). Its code
-is at commit `27cb871`.
+is at commit [`27cb871`](https://github.com/kalebcoleman/nba-modeling/tree/27cb871).
 
 Rerunning that code reproduces its numbers, but the revision fixes several
 problems. Its cross-validation mixed future and past seasons, and its
